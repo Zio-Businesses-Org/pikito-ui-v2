@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pickito Agent — Setup</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#f7f6fa}
+a{color:#5f5a6b;text-decoration:none}a:hover{color:#17131f}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit;font-size:14px}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #17131f; background: #f7f6fa; min-height: 100vh">
+  <dc-import name="Header" active="Setup" hint-size="100%,140px"></dc-import>
+
+  <main style="max-width: 1320px; margin: 0 auto; padding: 28px 32px 48px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+    <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+
+      <section id="brand" style="background: #fff; border: 1px solid #ebe8f0; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: flex-start">
+          <div>
+            <div style="font-size: 12px; font-weight: 600; color: {{accent}}; letter-spacing: .04em; text-transform: uppercase">1 · Brand set up</div>
+            <h2 style="margin: 4px 0 4px; font-size: 22px">Your brand on every post</h2>
+            <p style="margin: 0; font-size: 14px; color: #5f5a6b">Logo, name, colour and contact are added automatically to every image and greeting.</p>
+          </div>
+          <div role="group" aria-label="Brand source" style="display: flex; background: #f2f0f6; border-radius: 10px; padding: 4px">
+            <button onClick="{{ pickSync }}" style="border: 0; border-radius: 8px; padding: 10px 16px; font-size: 14px; font-weight: 600; {{syncTab}}">Sync from profile</button>
+            <button onClick="{{ pickManual }}" style="border: 0; border-radius: 8px; padding: 10px 16px; font-size: 14px; font-weight: 600; {{manualTab}}">Manual entry</button>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 20px">
+          <div style="flex: 3 1 420px; min-width: 0">
+            <sc-if value="{{ isSync }}" hint-placeholder-val="{{ true }}">
+              <div style="border: 1px solid #ebe8f0; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+                <div style="display: flex; align-items: center; gap: 12px; justify-content: space-between; flex-wrap: wrap">
+                  <div>
+                    <div style="font-weight: 600; font-size: 15px">ForeTags Business profile</div>
+                    <div style="font-size: 13px; color: #5f5a6b">Last synced today, 11:20 · changes in your profile update Pickito automatically</div>
+                  </div>
+                  <button style="border: 1px solid #d9d4e2; background: #fff; border-radius: 10px; padding: 10px 14px; font-size: 14px; font-weight: 600">Sync now</button>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; font-size: 14px">
+                  <div><div style="font-size: 12px; color: #5f5a6b">Shop name</div><div style="font-weight: 500">Zio Businesses</div></div>
+                  <div><div style="font-size: 12px; color: #5f5a6b">Contact</div><div style="font-weight: 500">+91 79947 55200</div></div>
+                  <div><div style="font-size: 12px; color: #5f5a6b">City · time zone</div><div style="font-weight: 500">Bangalore · Asia/Kolkata</div></div>
+                  <div><div style="font-size: 12px; color: #5f5a6b">Brand colour · font</div><div style="font-weight: 500; display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 4px; background: #bf00ff"></span>#BF00FF · Modern sans</div></div>
+                  <div><div style="font-size: 12px; color: #5f5a6b">Usual posting time</div><div style="font-weight: 500">7:00 PM</div></div>
+                  <div><div style="font-size: 12px; color: #5f5a6b">Caption language</div><div style="font-weight: 500">English</div></div>
+                </div>
+                <p style="margin: 0; font-size: 13px; color: #5f5a6b">Need something different just for Pickito? Switch to <b>Manual entry</b> to override any field.</p>
+              </div>
+            </sc-if>
+            <sc-if value="{{ isManual }}" hint-placeholder-val="{{ false }}">
+              <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+                <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Shop name *<input value="Zio Businesses" style="border: 1px solid #d9d4e2; border-radius: 10px; padding: 11px 12px"></label>
+                <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Contact<input value="+91 79947 55200" style="border: 1px solid #d9d4e2; border-radius: 10px; padding: 11px 12px"></label>
+                <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Shop type<select style="border: 1px solid #d9d4e2; border-radius: 10px; padding: 11px 12px"><option>Pick automatically</option><option>Furniture</option><option>Fashion</option></select></label>
+                <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">City<input value="Bangalore" style="border: 1px solid #d9d4e2; border-radius: 10px; padding: 11px 12px"></label>
+                <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Brand colour<input value="#BF00FF" style="border: 1px solid #d9d4e2; border-radius: 10px; padding: 11px 12px"></label>
+                <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Brand font<select style="border: 1px solid #d9d4e2; border-radius: 10px; padding: 11px 12px"><option>Modern sans</option><option>Classic serif</option></select></label>
+                <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Usual posting time<input value="07:00 PM" style="border: 1px solid #d9d4e2; border-radius: 10px; padding: 11px 12px"></label>
+                <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Caption language<select style="border: 1px solid #d9d4e2; border-radius: 10px; padding: 11px 12px"><option>English</option><option>Malayalam</option><option>Hindi</option></select></label>
+              </div>
+            </sc-if>
+          </div>
+          <div style="flex: 0 0 200px; display: flex; flex-direction: column; gap: 8px">
+            <div style="font-size: 12px; font-weight: 600; color: #5f5a6b">Live preview</div>
+            <div style="width: 200px; aspect-ratio: 4 / 5; border-radius: 12px; background: #8a7258; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 12px; box-sizing: border-box">
+              <div style="width: 30px; height: 30px; border-radius: 8px; font-size: 13px; background: #ffffffe6; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #7a00a8">Z</div>
+              <div style="background: #00000080; margin: 0 -12px -12px; padding: 10px 12px; color: #fff">
+                <div style="font-size: 13px; font-weight: 700">Brown Sofa and Armchair Set</div>
+                <div style="font-size: 10px; opacity: .9">Zio Businesses · +91 79947 55200</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="connectors" style="background: #fff; border: 1px solid #ebe8f0; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+        <div>
+          <div style="font-size: 12px; font-weight: 600; color: {{accent}}; letter-spacing: .04em; text-transform: uppercase">2 · Connectors</div>
+          <h2 style="margin: 4px 0 4px; font-size: 22px">Where content comes from, and where it goes</h2>
+          <p style="margin: 0; font-size: 14px; color: #5f5a6b">Connect once. The agent uses these in every Create and Schedule run.</p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+          <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+            <div style="border: 1px solid #ebe8f0; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+              <div>
+                <div style="font-weight: 600; font-size: 15px">{{g.title}}</div>
+                <div style="font-size: 13px; color: #5f5a6b">{{g.desc}}</div>
+              </div>
+              <sc-for list="{{ g.items }}" as="c" hint-placeholder-count="3">
+                <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; background: #faf9fc">
+                  <div style="width: 32px; height: 32px; border-radius: 8px; background: {{c.badgeBg}}; color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{c.badge}}</div>
+                  <div style="flex: 1; min-width: 0">
+                    <div style="font-size: 14px; font-weight: 500">{{c.name}}</div>
+                    <div style="font-size: 12px; color: #5f5a6b">{{c.sub}}</div>
+                  </div>
+                  <button onClick="{{ c.toggle }}" style="border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 600; min-height: 34px; {{c.btnStyle}}">{{c.btn}}</button>
+                </div>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </div>
+
+    <aside style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+      <div style="background: #fff; border: 1px solid #ebe8f0; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+        <div style="font-weight: 700; font-size: 16px">Setup readiness</div>
+        <div style="height: 8px; background: #f0edf4; border-radius: 99px; overflow: hidden"><div style="height: 8px; width: {{readyPct}}; background: {{accent}}"></div></div>
+        <div style="font-size: 13px; color: #5f5a6b">{{readyText}}</div>
+        <sc-for list="{{ checks }}" as="k" hint-placeholder-count="5">
+          <div style="display: flex; gap: 10px; align-items: center; font-size: 14px">
+            <span style="width: 20px; height: 20px; border-radius: 99px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; {{k.dot}}">{{k.mark}}</span>{{k.label}}
+          </div>
+        </sc-for>
+        <a href="Execute.dc.html" style="text-align: center; background: {{accent}}; color: #fff; font-weight: 600; font-size: 14px; padding: 12px; border-radius: 10px">Go to Execute →</a>
+      </div>
+      <div style="background: #fff; border: 1px solid #ebe8f0; border-radius: 16px; padding: 20px; font-size: 13px; color: #5f5a6b; line-height: 1.5">
+        <div style="font-weight: 600; color: #17131f; font-size: 14px; margin-bottom: 4px">How the agent works</div>
+        Setup is done once. In <b>Execute</b> you either create a post now or schedule greetings that go out automatically on festival days.
+      </div>
+    </aside>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#a400db","options":["#a400db","#6d28d9","#0f766e"]},"$preview":{"width":1440,"height":1560}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: 'sync', on: { tagai: true, upload: true, gdrive: true, foretags: true, ig: true, download: true, wa: true } };
+  }
+  renderVals() {
+    const A = this.props.accent ?? '#a400db';
+    const st = this.state;
+    const on = st.on;
+    const tab = (sel) => sel ? 'background:#fff;color:#17131f;box-shadow:0 1px 3px #0000001f' : 'background:transparent;color:#5f5a6b';
+    const mk = (id, name, sub, badge, badgeBg) => ({
+      name, sub, badge, badgeBg,
+      btn: on[id] ? 'Connected' : 'Connect',
+      btnStyle: on[id] ? 'border:1px solid #bfe5cd;background:#e8f6ee;color:#1d7a46' : 'border:1px solid ' + A + ';background:#fff;color:' + A,
+      toggle: () => this.setState({ on: Object.assign({}, on, { [id]: !on[id] }) })
+    });
+    const groups = [
+      { title: 'AI tools', desc: 'Writes descriptions and captions, enhances product images', items: [
+        mk('tagai', 'TagAI', 'Default · free', 'AI', '#7a00a8'),
+        mk('openai', 'OpenAI', 'Image enhancement, captions', 'OA', '#2f2a38'),
+        mk('anthropic', 'Anthropic', 'Descriptions, captions', 'An', '#9a4a2c'),
+        mk('gemini', 'Google Gemini', 'Image enhancement', 'G', '#1a5fd0')
+      ]},
+      { title: 'Source connectors', desc: 'Where product photos and details come from', items: [
+        mk('gdrive', 'Google Drive', 'Folder: Product photos', 'GD', '#1d7a46'),
+        mk('foretags', 'ForeTags Business', 'Products & Services catalogue', 'FT', '#7a00a8'),
+        mk('upload', 'Upload', 'Images or PDF from your computer', 'UP', '#5f5a6b')
+      ]},
+      { title: 'Target connectors', desc: 'Where finished posts are published or saved', items: [
+        mk('ig', 'Instagram', '@ziobusinesses', 'IG', '#c13584'),
+        mk('fb', 'Facebook', 'Page not connected', 'FB', '#1877f2'),
+        mk('li', 'LinkedIn', 'Company page not connected', 'in', '#0a66c2'),
+        mk('gdout', 'Google Drive folder', 'Save a copy of every post', 'GD', '#1d7a46'),
+        mk('download', 'Download folder', 'PNG + caption .txt', 'DL', '#5f5a6b')
+      ]},
+      { title: 'Notifications', desc: 'Approvals and post updates', items: [
+        mk('wa', 'WhatsApp', '+91 79947 55200 · approvals & alerts', 'WA', '#1d7a46')
+      ]}
+    ];
+    const hasAI = on.tagai || on.openai || on.anthropic || on.gemini;
+    const hasSrc = on.gdrive || on.foretags || on.upload;
+    const hasTgt = on.ig || on.fb || on.li || on.gdout || on.download;
+    const list = [['Brand set up', true], ['AI tool', hasAI], ['Source connector', hasSrc], ['Target connector', hasTgt], ['WhatsApp notifications', !!on.wa]];
+    const done = list.filter(x => x[1]).length;
+    return {
+      accent: A,
+      isSync: st.mode === 'sync', isManual: st.mode === 'manual',
+      syncTab: tab(st.mode === 'sync'), manualTab: tab(st.mode === 'manual'),
+      pickSync: () => this.setState({ mode: 'sync' }), pickManual: () => this.setState({ mode: 'manual' }),
+      groups,
+      checks: list.map(x => ({ label: x[0], mark: x[1] ? '✓' : '', dot: x[1] ? 'background:' + A + ';color:#fff' : 'border:2px solid #d9d4e2' })),
+      readyPct: Math.round(done / list.length * 100) + '%',
+      readyText: done + ' of ' + list.length + ' done' + (done === list.length ? ' · ready to post' : '')
+    };
+  }
+}
+</script>
+</body>
+</html>

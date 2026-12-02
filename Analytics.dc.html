@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pickito Agent — Analytics</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#f7f6fa}
+a{color:#5f5a6b;text-decoration:none}a:hover{color:#17131f}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #17131f; background: #f7f6fa; min-height: 100vh">
+  <dc-import name="Header" active="Analytics" hint-size="100%,140px"></dc-import>
+  <main style="max-width: 1320px; margin: 0 auto; padding: 24px 32px 48px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
+      <div role="group" aria-label="Period" style="display: flex; background: #ebe8f0; border-radius: 10px; padding: 4px">
+        <sc-for list="{{ periods }}" as="p" hint-placeholder-count="3">
+          <button onClick="{{ p.pick }}" style="border: 0; border-radius: 8px; padding: 9px 16px; font-size: 14px; font-weight: 600; {{p.style}}">{{p.label}}</button>
+        </sc-for>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center; font-size: 13px; color: #5f5a6b">
+        <span style="background: #fff4e5; color: #8a4b00; border-radius: 99px; padding: 4px 10px; font-weight: 600">Sample data</span>
+        Synced 11:40 · numbers come from each platform
+        <button style="border: 1px solid #d9d4e2; background: #fff; border-radius: 10px; padding: 9px 14px; font-size: 14px; font-weight: 600; color: #17131f">Refresh</button>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+      <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+        <div style="background: #fff; border: 1px solid #ebe8f0; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 13px; color: #5f5a6b">{{k.label}}</span>
+          <span style="font-size: 30px; font-weight: 700">{{k.value}}</span>
+          <span style="font-size: 12px; font-weight: 600; color: #1d7a46">{{k.delta}}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+      <section style="flex: 2 1 560px; min-width: 0; background: #fff; border: 1px solid #ebe8f0; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 17px">Reach by day</h2><span style="font-size: 12px; color: #5f5a6b">People who saw a post</span></div>
+        <div role="img" aria-label="Reach by day bar chart" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px; align-items: end; height: 220px; border-bottom: 1px solid #ebe8f0; padding-top: 10px">
+          <sc-for list="{{ bars }}" as="b" hint-placeholder-count="7">
+            <div style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%">
+              <span style="font-size: 12px; font-weight: 600; color: #3d3848">{{b.v}}</span>
+              <span style="width: 100%; max-width: 48px; border-radius: 6px 6px 0 0; background: #a400db; height: {{b.h}}"></span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px; font-size: 12px; color: #5f5a6b; text-align: center">
+          <sc-for list="{{ bars }}" as="b" hint-placeholder-count="7"><span>{{b.d}}</span></sc-for>
+        </div>
+      </section>
+      <section style="flex: 1 1 300px; min-width: 0; background: #fff; border: 1px solid #ebe8f0; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font-size: 17px">By channel</h2>
+        <sc-for list="{{ channels }}" as="c" hint-placeholder-count="3">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="font-weight: 600">{{c.name}}</span><span style="color: #5f5a6b">{{c.meta}}</span></div>
+            <div style="height: 8px; background: #f0edf4; border-radius: 99px"><div style="height: 8px; border-radius: 99px; width: {{c.w}}; background: {{c.bg}}"></div></div>
+          </div>
+        </sc-for>
+      </section>
+    </div>
+
+    <section style="background: #fff; border: 1px solid #ebe8f0; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0 0 4px; font-size: 17px">Posts</h2>
+      <div style="overflow-x: auto">
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 720px">
+          <thead><tr style="text-align: left; color: #5f5a6b; font-size: 12px"><th style="padding: 8px; font-weight: 600">Post</th><th style="padding: 8px; font-weight: 600">Channel</th><th style="padding: 8px; font-weight: 600">Published</th><th style="padding: 8px; font-weight: 600; text-align: right">Reach</th><th style="padding: 8px; font-weight: 600; text-align: right">Likes</th><th style="padding: 8px; font-weight: 600; text-align: right">Comments</th><th style="padding: 8px; font-weight: 600; text-align: right">WhatsApp taps</th></tr></thead>
+          <tbody>
+            <sc-for list="{{ posts }}" as="r" hint-placeholder-count="4">
+              <tr style="border-top: 1px solid #f2f0f6">
+                <td style="padding: 10px 8px"><span style="display: flex; gap: 10px; align-items: center"><span style="width: 32px; height: 40px; border-radius: 6px; background: {{r.bg}}"></span><span style="font-weight: 600">{{r.title}}</span></span></td>
+                <td style="padding: 10px 8px">{{r.ch}}</td><td style="padding: 10px 8px; color: #5f5a6b">{{r.when}}</td>
+                <td style="padding: 10px 8px; text-align: right">{{r.reach}}</td><td style="padding: 10px 8px; text-align: right">{{r.likes}}</td><td style="padding: 10px 8px; text-align: right">{{r.com}}</td><td style="padding: 10px 8px; text-align: right">{{r.taps}}</td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { period: '7 days' }; }
+  renderVals() {
+    const p = this.state.period;
+    const vals = [[ 'Mon', 420 ], [ 'Tue', 1180 ], [ 'Wed', 860 ], [ 'Thu', 640 ], [ 'Fri', 1320 ], [ 'Sat', 980 ], [ 'Sun', 540 ]];
+    const max = 1320;
+    return {
+      periods: ['7 days', '30 days', '90 days'].map(l => ({ label: l, style: l === p ? 'background:#fff;color:#17131f;box-shadow:0 1px 3px #0000001f' : 'background:transparent;color:#5f5a6b', pick: () => this.setState({ period: l }) })),
+      kpis: [
+        { label: 'Posts published', value: '6', delta: '+2 vs previous ' + p },
+        { label: 'Reach', value: '5,940', delta: '+18%' },
+        { label: 'Engagement', value: '412', delta: '+9% · likes, comments, saves' },
+        { label: 'WhatsApp taps', value: '37', delta: '+5 enquiries' }
+      ],
+      bars: vals.map(v => ({ d: v[0], v: v[1].toLocaleString('en-IN'), h: Math.round(v[1] / max * 170) + 'px' })),
+      channels: [
+        { name: 'Instagram', meta: '4,880 reach · 82%', w: '82%', bg: '#c13584' },
+        { name: 'Facebook', meta: '1,060 reach · 18%', w: '18%', bg: '#1877f2' },
+        { name: 'LinkedIn', meta: 'Not connected', w: '0%', bg: '#0a66c2' }
+      ],
+      posts: [
+        { title: 'Brown Sofa and Armchair Set', ch: 'Instagram', when: '2 Dec, 7:00 PM', reach: '1,320', likes: '96', com: '14', taps: '12', bg: '#8a7258' },
+        { title: 'Teak Coffee Table', ch: 'Instagram', when: '28 Nov, 7:00 PM', reach: '1,180', likes: '81', com: '9', taps: '8', bg: '#6b4a2f' },
+        { title: 'Weekend offer', ch: 'Facebook', when: '27 Nov, 6:00 PM', reach: '860', likes: '44', com: '3', taps: '7', bg: '#7a00a8' },
+        { title: 'Linen Accent Chair', ch: 'Instagram', when: '25 Nov, 7:00 PM', reach: '640', likes: '38', com: '2', taps: '4', bg: '#a59a8a' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

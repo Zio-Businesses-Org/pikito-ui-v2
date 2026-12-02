@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pickito — Index</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#f7f6fa}
+a{color:#17131f;text-decoration:none}a:hover{color:#7a00a8}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #17131f; background: #f7f6fa; min-height: 100vh">
+  <main style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 64px; display: flex; flex-direction: column; gap: 36px">
+    <div style="display: flex; gap: 16px; align-items: center">
+      <div style="width: 56px; height: 56px; border-radius: 14px; background: #a400db; display: flex; align-items: center; justify-content: center">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg>
+      </div>
+      <div>
+        <h1 style="margin: 0; font-size: 32px">Pickito Agent</h1>
+        <p style="margin: 2px 0 0; font-size: 15px; color: #5f5a6b">Redesign · every screen of the web app and the TAG AI Orchestrator mobile experience</p>
+      </div>
+    </div>
+
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px">
+        <h2 style="margin: 0; font-size: 22px">Web application</h2>
+        <a href="Main.dc.html" style="font-size: 14px; font-weight: 600; color: #7a00a8">Start the web walkthrough →</a>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+        <sc-for list="{{ web }}" as="w" hint-placeholder-count="6">
+          <a href="{{w.href}}" style="background: #fff; border: 1px solid #ebe8f0; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+            <span style="display: block; width: 100%; height: 190px; border-radius: 10px; overflow: hidden; border: 1px solid #ebe8f0; background: #f7f6fa; position: relative">
+              <span style="display: block; position: absolute; left: 0; top: 0; width: 1440px; height: 855px; transform: scale(0.2222); transform-origin: 0 0; pointer-events: none; overflow: hidden">
+                <sc-if value="{{ w.isMain }}" hint-placeholder-val="{{ false }}"><dc-import name="Main" hint-size="1440px,855px"></dc-import></sc-if>
+                <sc-if value="{{ w.isExecute }}" hint-placeholder-val="{{ false }}"><dc-import name="Execute" hint-size="1440px,855px"></dc-import></sc-if>
+                <sc-if value="{{ w.isCalendar }}" hint-placeholder-val="{{ false }}"><dc-import name="Calendar" hint-size="1440px,855px"></dc-import></sc-if>
+                <sc-if value="{{ w.isAnalytics }}" hint-placeholder-val="{{ false }}"><dc-import name="Analytics" hint-size="1440px,855px"></dc-import></sc-if>
+                <sc-if value="{{ w.isLogs }}" hint-placeholder-val="{{ false }}"><dc-import name="Logs" hint-size="1440px,855px"></dc-import></sc-if>
+                <sc-if value="{{ w.isAbout }}" hint-placeholder-val="{{ false }}"><dc-import name="About" hint-size="1440px,855px"></dc-import></sc-if>
+              </span>
+            </span>
+            <span style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 17px; font-weight: 700">{{w.name}}</span><span style="font-size: 12px; font-weight: 600; color: #7a00a8">{{w.tag}}</span></span>
+            <span style="font-size: 13px; color: #5f5a6b; line-height: 1.5">{{w.desc}}</span>
+          </a>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px">
+        <h2 style="margin: 0; font-size: 22px">Mobile · TAG AI Orchestrator</h2>
+        <a href="MobileEnable.dc.html" style="font-size: 14px; font-weight: 600; color: #7a00a8">Start the mobile walkthrough →</a>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+        <sc-for list="{{ mobile }}" as="m" hint-placeholder-count="4">
+          <a href="{{m.href}}" style="background: #fff; border: 1px solid #ebe8f0; border-radius: 16px; padding: 18px; display: flex; gap: 18px; align-items: center">
+            <span style="flex: none; display: block; width: 117px; height: 253px; border-radius: 14px; overflow: hidden; border: 3px solid #17131f; position: relative; background: #f7f6fa">
+              <span style="display: block; position: absolute; left: 0; top: 0; width: 470px; height: 844px; transform: scale(0.3); transform-origin: 0 0; pointer-events: none">
+                <sc-if value="{{ m.isEnable }}" hint-placeholder-val="{{ false }}"><dc-import name="MobileEnable" hint-size="390px,844px"></dc-import></sc-if>
+                <sc-if value="{{ m.isChat }}" hint-placeholder-val="{{ false }}"><dc-import name="MobileChat" hint-size="390px,844px"></dc-import></sc-if>
+                <sc-if value="{{ m.isSchedule }}" hint-placeholder-val="{{ false }}"><dc-import name="MobileSchedule" hint-size="470px,844px"></dc-import></sc-if>
+                <sc-if value="{{ m.isInbox }}" hint-placeholder-val="{{ false }}"><dc-import name="MobileInbox" hint-size="390px,844px"></dc-import></sc-if>
+              </span>
+            </span>
+            <span style="display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 12px; font-weight: 600; color: #7a00a8">Step {{m.n}}</span>
+              <span style="font-size: 17px; font-weight: 700">{{m.name}}</span>
+              <span style="font-size: 13px; color: #5f5a6b; line-height: 1.5">{{m.desc}}</span>
+            </span>
+          </a>
+        </sc-for>
+      </div>
+    </section>
+
+    <p style="margin: 0; font-size: 13px; color: #5f5a6b">Press Play on any screen to click through it. Sample data is used in Calendar, Analytics and Logs.</p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const res = {
+      web: [
+        { name: 'Setup', tag: 'Once', href: 'Main.dc.html', tint: '#e8d4f5', desc: 'Brand set up (sync from profile or manual) and connectors: AI tools, sources, targets, WhatsApp.' },
+        { name: 'Execute', tag: '6 steps', href: 'Execute.dc.html', tint: '#a400db', desc: 'Create or schedule a post: Create, Design, Target, Approval (optional), Review, Post. Resume drafts.' },
+        { name: 'Calendar', tag: 'Week · Month', href: 'Calendar.dc.html', tint: '#f2d9b8', desc: 'Scheduled, awaiting-approval and posted items, plus what is up next.' },
+        { name: 'Analytics', tag: 'Reach', href: 'Analytics.dc.html', tint: '#d4e6f5', desc: 'Posts, reach, engagement and WhatsApp taps by day, channel and post.' },
+        { name: 'Logs', tag: 'Activity', href: 'Logs.dc.html', tint: '#d6eedf', desc: 'Every agent action from web, WhatsApp and the scheduler, with errors.' },
+        { name: 'About', tag: 'Connectors', href: 'About.dc.html', tint: '#ece8f0', desc: 'How the agent works, data rules, platform limits and connector status.' }
+      ],
+      mobile: [
+        { n: 1, name: 'Enable the agent', href: 'MobileEnable.dc.html', tint: '#a400db', desc: 'Turn on Pickito in the Orchestrator and finish quick setup.' },
+        { n: 2, name: 'Create a post', href: 'MobileChat.dc.html', tint: '#e8d4f5', desc: 'Chat workflow: Create, Design, Target, Approval (optional), Review, Post.' },
+        { n: 3, name: 'Schedule a post', href: 'MobileSchedule.dc.html', tint: '#e8d4f5', desc: 'Same steps, ending in a date or automatic festival posting.' },
+        { n: 4, name: 'Inbox', href: 'MobileInbox.dc.html', tint: '#d6eedf', desc: 'Approve posts, see what is scheduled and resume drafts.' }
+      ]
+    };
+    res.web.forEach(w => { const k = w.href.replace('.dc.html', ''); ['Main', 'Execute', 'Calendar', 'Analytics', 'Logs', 'About'].forEach(n => { w['is' + n] = k === n; }); });
+    res.mobile.forEach(m => { m.isEnable = m.n === 1; m.isChat = m.n === 2; m.isSchedule = m.n === 3; m.isInbox = m.n === 4; });
+    return res;
+  }
+}
+</script>
+</body>
+</html>

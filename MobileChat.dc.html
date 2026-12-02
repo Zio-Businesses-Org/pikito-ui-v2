@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TAG AI Orchestrator — Pickito post workflow</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#7a00a8;text-decoration:none}
+button,input{font-family:inherit}
+button{cursor:pointer}
+</style>
+</helmet>
+<div style="width: 470px; height: 844px; display: flex; gap: 20px; align-items: flex-start; background: transparent">
+<div style="position: relative; flex: none; width: 390px; height: 844px; box-sizing: border-box; font-family: Inter, system-ui, sans-serif; color: #17131f; background: #f7f6fa; display: flex; flex-direction: column">
+  <div style="background: #fff; padding: 18px 16px 10px; border-bottom: 1px solid #ebe8f0; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a href="MobileEnable.dc.html" aria-label="Back" style="width: 40px; height: 40px; background: #f2f0f6; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #17131f; font-size: 18px">‹</a>
+      <div style="flex: 1; min-width: 0"><div style="font-size: 16px; font-weight: 700">{{flowTitle}}</div><div style="font-size: 12px; color: #5f5a6b">@Pickito · TAG AI Orchestrator</div></div>
+      <a href="MobileInbox.dc.html" style="font-size: 13px; font-weight: 600; background: #f2e3fb; padding: 8px 12px; border-radius: 99px">Inbox</a>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px">
+      <sc-for list="{{ bar }}" as="b" hint-placeholder-count="6">
+        <button onClick="{{ b.go }}" aria-label="{{b.label}}" style="border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; gap: 4px; align-items: stretch">
+          <span style="display: block; height: 4px; border-radius: 99px; background: {{b.fill}}"></span>
+          <span style="font-size: 10px; font-weight: 600; text-align: left; color: {{b.color}}">{{b.label}}</span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div ref="{{ setScroller }}" style="flex: 1; overflow: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+    <div style="align-self: flex-end; background: #a400db; color: #fff; border-radius: 16px 16px 4px 16px; padding: 10px 14px; font-size: 14px">{{opener}}</div>
+    <sc-for list="{{ history }}" as="h" hint-placeholder-count="2">
+      <div style="align-self: flex-start; font-size: 12px; color: #5f5a6b; padding-left: 4px">{{h.q}}</div>
+      <button onClick="{{ h.edit }}" style="align-self: flex-end; max-width: 85%; text-align: right; border: 0; background: #ead2f8; color: #3d1157; border-radius: 16px 16px 4px 16px; padding: 9px 12px; font-size: 13px; font-weight: 500">{{h.a}} <span style="font-size: 11px; color: #7a00a8">· edit</span></button>
+    </sc-for>
+
+    <sc-if value="{{ showCard }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; gap: 8px; align-items: flex-start">
+        <span style="flex: none; width: 28px; height: 28px; border-radius: 8px; background: #a400db; color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">P</span>
+        <div style="flex: 1; min-width: 0; background: #fff; border: 1px solid #ebe8f0; border-radius: 4px 16px 16px 16px; padding: 12px; display: flex; flex-direction: column; gap: 12px">
+          <div>
+            <div style="font-size: 11px; font-weight: 700; color: #7a00a8; letter-spacing: .04em; text-transform: uppercase">{{kicker}}</div>
+            <div style="font-size: 15px; font-weight: 700; margin-top: 2px">{{cardTitle}}</div>
+          </div>
+
+          <sc-for list="{{ groups }}" as="g" hint-placeholder-count="2">
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <sc-if value="{{ g.label }}" hint-placeholder-val="{{ true }}"><div style="font-size: 12px; font-weight: 600; color: #5f5a6b">{{g.label}}</div></sc-if>
+              <sc-if value="{{ g.isChips }}" hint-placeholder-val="{{ true }}">
+                <div style="display: flex; flex-wrap: wrap; gap: 6px">
+                  <sc-for list="{{ g.items }}" as="c" hint-placeholder-count="3">
+                    <button onClick="{{ c.pick }}" style="border-radius: 99px; padding: 8px 12px; font-size: 13px; font-weight: 500; min-height: 36px; {{c.style}}">{{c.label}}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ g.isTiles }}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px">
+                  <sc-for list="{{ g.items }}" as="c" hint-placeholder-count="3">
+                    <button onClick="{{ c.pick }}" style="flex: none; width: 92px; border-radius: 12px; padding: 4px; display: flex; flex-direction: column; gap: 4px; text-align: left; {{c.style}}">
+                      <span style="display: flex; align-items: flex-end; width: 100%; height: 104px; border-radius: 8px; background: {{c.tone}}; box-sizing: border-box; padding: 5px"><span style="font-size: 9px; font-weight: 700; color: #fff">{{c.over}}</span></span>
+                      <span style="font-size: 11px; font-weight: 600; color: #17131f; padding: 0 2px 2px; line-height: 1.3">{{c.label}}</span>
+                    </button>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ g.isNote }}" hint-placeholder-val="{{ false }}">
+                <div style="font-size: 13px; color: #3d3848; background: #fbf2ff; border-radius: 10px; padding: 10px; line-height: 1.45">{{g.note}}</div>
+              </sc-if>
+            </div>
+          </sc-for>
+
+          <sc-if value="{{ isReview }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; gap: 10px">
+              <span style="flex: none; width: 104px; height: 130px; border-radius: 10px; background: {{previewBg}}; display: flex; flex-direction: column; justify-content: space-between; padding: 6px; box-sizing: border-box">
+                <span style="width: 20px; height: 20px; border-radius: 6px; background: #ffffffe6; color: #7a00a8; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center">Z</span>
+                <span style="font-size: 10px; font-weight: 700; color: #fff; background: #00000080; border-radius: 4px; padding: 3px">{{headline}}</span>
+              </span>
+              <span style="font-size: 12px; color: #3d3848; line-height: 1.45">{{caption}}<br><span style="color: #7a00a8">{{tags}}</span></span>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isFinal }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 6px; background: #faf9fc; border-radius: 10px; padding: 10px">
+              <sc-for list="{{ summary }}" as="r" hint-placeholder-count="5">
+                <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 12px"><span style="color: #5f5a6b">{{r.k}}</span><span style="font-weight: 600; text-align: right">{{r.v}}</span></div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <div style="display: flex; gap: 8px; align-items: center">
+            <sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}"><button onClick="{{ back }}" style="border: 1px solid #d9d4e2; background: #fff; border-radius: 10px; padding: 11px 14px; font-size: 13px; font-weight: 600">Back</button></sc-if>
+            <sc-if value="{{ canSkip }}" hint-placeholder-val="{{ false }}"><button onClick="{{ skip }}" style="border: 0; background: transparent; color: #7a00a8; padding: 11px 6px; font-size: 13px; font-weight: 600">Skip</button></sc-if>
+            <button onClick="{{ next }}" style="flex: 1; border: 0; background: #a400db; color: #fff; border-radius: 10px; padding: 12px; font-size: 14px; font-weight: 600">{{nextLabel}}</button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+      <div style="align-self: flex-end; background: #a400db; color: #fff; border-radius: 16px 16px 4px 16px; padding: 10px 14px; font-size: 14px">{{nextLabel}}</div>
+      <div style="display: flex; gap: 8px; align-items: flex-start">
+        <span style="flex: none; width: 28px; height: 28px; border-radius: 8px; background: #a400db; color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">P</span>
+        <div style="background: #e8f6ee; color: #155f37; border-radius: 4px 16px 16px 16px; padding: 12px; font-size: 14px; line-height: 1.45; display: flex; flex-direction: column; gap: 8px">{{doneText}}<button onClick="{{ restart }}" style="align-self: flex-start; border: 1px solid #bfe5cd; background: #fff; color: #155f37; border-radius: 99px; padding: 7px 12px; font-size: 12px; font-weight: 600">Start another</button></div>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="background: #fff; border-top: 1px solid #ebe8f0; padding: 10px 12px 18px; display: flex; gap: 8px; align-items: center">
+    <button aria-label="Attach photo" style="flex: none; width: 44px; height: 44px; border: 0; border-radius: 12px; background: #f2f0f6; font-size: 20px">+</button>
+    <label style="flex: 1; min-width: 0"><span style="position: absolute; left: -9999px">Message</span><input placeholder="Type or tap an option…" style="width: 100%; box-sizing: border-box; border: 1px solid #d9d4e2; border-radius: 12px; padding: 12px; font-size: 14px"></label>
+    <button aria-label="Send" style="flex: none; width: 44px; height: 44px; border: 0; border-radius: 12px; background: #a400db; color: #fff; font-size: 16px">↑</button>
+  </div>
+</div>
+  <a href="Index.dc.html" aria-label="Back to Index" title="All screens" style="flex: none; margin-top: 16px; width: 52px; height: 52px; border-radius: 16px; background: #17131f; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px #17131f40"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["create","schedule"],"default":"create"},"$preview":{"width":470,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 0, kind: 'Marketing', src: 'foretags', occ: 'Christmas', festMode: 'all', fests: {}, prods: { 0: true }, pages: { 0: true, 1: true }, variant: 0, ch: { ig: true }, appr: 'wa', apWhen: 'day', when: 'tomorrow', review: 'ok', autoFest: true, done: false };
+  }
+  componentDidUpdate() { if (this.el) this.el.scrollTop = this.el.scrollHeight; }
+  renderVals() {
+    const create = (this.props.mode ?? 'create') !== 'schedule';
+    const st = this.state, step = st.step, A = '#a400db';
+    const set = (o) => this.setState(o);
+    const on = (x) => x ? 'border:2px solid ' + A + ';background:#fbf2ff;color:#3d1157' : 'border:2px solid #e6e2ec;background:#fff;color:#17131f';
+    const flip = (k, id) => set({ [k]: Object.assign({}, st[k], { [id]: !st[k][id] }) });
+    const greet = st.kind === 'Greetings';
+    const FEST = ['Christmas', 'New Year', 'Makar Sankranti', 'Republic Day', 'Holi', 'Eid al-Fitr', 'Independence Day', 'Onam', 'Gandhi Jayanti', 'Diwali'];
+    const festOn = (n) => st.festMode === 'all' || !!st.fests[n];
+    const festCount = FEST.filter(festOn).length;
+    const PRODS = [['Brown Sofa Set', '#8a7258'], ['Teak Coffee Table', '#6b4a2f'], ['Linen Accent Chair', '#a59a8a'], ['Oak Bookshelf', '#7d6447']];
+    const VAR = ['#7a1030', '#1f3a5f', '#3d6b3a'];
+    const CH = [['ig', 'Instagram'], ['fb', 'Facebook'], ['li', 'LinkedIn'], ['gd', 'Drive folder'], ['dl', 'Download']];
+    const chips = (label, list) => ({ label, isChips: true, isTiles: false, isNote: false, items: list.map(c => ({ label: c[0], style: on(c[1]), pick: c[2] })) });
+    const tiles = (label, list) => ({ label, isChips: false, isTiles: true, isNote: false, items: list.map(c => ({ label: c[0], tone: c[1], over: c[2] || '', style: on(c[3]), pick: c[4] })) });
+    const note = (t) => ({ label: '', isChips: false, isTiles: false, isNote: true, note: t, items: [] });
+    const occName = greet ? (create ? st.occ : (FEST.find(festOn) || 'Christmas')) : '';
+    const headline = greet ? 'Happy ' + occName : 'Brown Sofa and Armchair Set';
+    const srcLabel = { foretags: 'ForeTags catalogue', pdf: 'Catalogue PDF', upload: 'Upload photos', auto: 'Generate automatically', bg: 'Upload background', full: 'Fully automatic' }[st.src];
+    const chosen = CH.filter(c => st.ch[c[0]]).map(c => c[1]);
+    const apprLabel = { wa: 'Approve on WhatsApp', app: 'Approve in app', skip: 'Skip approval' }[st.appr];
+    const whenLabel = { today: 'Today 7 PM', tomorrow: 'Tomorrow 7 PM', fri: 'Fri 4 Dec 7 PM', pick: 'Pick date & time' }[st.when];
+    const names = ['Create', 'Design', 'Target', 'Approval', 'Review', create ? 'Post' : 'Schedule'];
+
+    const groups = [];
+    let title = '';
+    if (step === 0) {
+      title = create ? 'What are you posting?' : 'What are you scheduling?';
+      groups.push(chips('Type', [['Marketing', !greet, () => set({ kind: 'Marketing', src: 'foretags' })], ['Greetings', greet, () => set({ kind: 'Greetings', src: 'auto' })]]));
+      groups.push(chips(greet ? 'How should I make it?' : 'Image source', (greet ? [['auto', 'Generate automatically'], ['bg', 'Upload background'], ['full', 'Fully automatic']] : [['foretags', 'ForeTags catalogue'], ['pdf', 'Catalogue PDF'], ['upload', 'Upload photos']]).map(s => [s[1], st.src === s[0], () => set({ src: s[0] })])));
+      if (greet && create) groups.push(chips('Occasion', FEST.slice(0, 6).map(f => [f, st.occ === f, () => set({ occ: f })])));
+      if (greet && !create) {
+        groups.push(chips('Festivals', [['All festivals (10)', st.festMode === 'all', () => set({ festMode: 'all' })], ["I'll choose", st.festMode !== 'all', () => set({ festMode: 'choose', fests: { Christmas: true } })]]));
+        if (st.festMode !== 'all') groups.push(chips('', FEST.map(f => [f, !!st.fests[f], () => flip('fests', f)])));
+      }
+    } else if (step === 1) {
+      if (st.src === 'foretags') { title = 'Pick products'; groups.push(tiles('From ForeTags Business', PRODS.map((p, i) => [p[0], p[1], '', !!st.prods[i], () => flip('prods', i)]))); }
+      if (st.src === 'pdf') { title = 'Pick catalogue pages'; groups.push(note('Zio-Catalogue-Dec.pdf · 8 pages. Each page becomes a branded image.')); groups.push(tiles('', [1,2,3,4,5,6].map((n, i) => ['Page ' + n, ['#8a7258','#6b4a2f','#a59a8a','#7d6447','#5b4a3a','#9c8468'][i], '', !!st.pages[i], () => flip('pages', i)]))); }
+      if (st.src === 'upload') { title = 'Add your photos'; groups.push(tiles('Attached', [['IMG_2041', '#8a7258', '', true, () => {}], ['IMG_2042', '#6b4a2f', '', true, () => {}]])); groups.push(chips('', [['+ Camera', false, () => {}], ['+ Gallery', false, () => {}], ['+ Google Drive', false, () => {}]])); }
+      if (st.src === 'auto') { title = 'Pick a design'; groups.push(tiles('Made with your brand kit', VAR.map((b, i) => ['Design ' + (i + 1), b, headline, st.variant === i, () => set({ variant: i })]))); }
+      if (st.src === 'bg') { title = 'Upload a background'; groups.push(tiles('', [['Your photo', '#5b4a3a', headline, true, () => {}]])); groups.push(chips('', [['+ Camera', false, () => {}], ['+ Gallery', false, () => {}]])); }
+      if (st.src === 'full') { title = 'Nothing to design'; groups.push(note('I will design the greeting, write the caption and pick hashtags on each festival, using your brand kit.')); }
+    } else if (step === 2) {
+      title = 'Where should it go?';
+      groups.push(chips('Channels', CH.map(c => [c[1], !!st.ch[c[0]], () => flip('ch', c[0])])));
+      groups.push(note('Facebook and LinkedIn need connecting in Setup first.'));
+    } else if (step === 3) {
+      title = 'Need approval first?';
+      groups.push(chips('Approver', [['wa', 'Approve on WhatsApp'], ['app', 'Approve in app'], ['skip', 'Skip approval']].map(a => [a[1], st.appr === a[0], () => set({ appr: a[0] })])));
+      if (st.appr !== 'skip') groups.push(chips('When to ask', (create ? [['now', 'Right away'], ['day', 'At posting time']] : [['day', 'Day before, 6 PM'], ['soon', '30 min before']]).map(w => [w[1], st.apWhen === w[0], () => set({ apWhen: w[0] })])));
+    } else if (step === 4) {
+      title = 'Here is your post';
+      groups.push(chips('', [['Looks good', st.review === 'ok', () => set({ review: 'ok' })], ['Rewrite caption', st.review === 'rw', () => set({ review: 'rw' })], ['Enhance image', st.review === 'en', () => set({ review: 'en' })]]));
+    } else {
+      title = create ? 'Ready to post' : 'When should it go out?';
+      if (!create && !greet) groups.push(chips('Date & time', [['today', 'Today 7 PM'], ['tomorrow', 'Tomorrow 7 PM'], ['fri', 'Fri 4 Dec 7 PM'], ['pick', 'Pick date & time']].map(w => [w[1], st.when === w[0], () => set({ when: w[0] })])));
+      if (!create && greet) groups.push(chips('Festival days', [['Auto-post on each festival · 7 PM', st.autoFest, () => set({ autoFest: !st.autoFest })]]));
+      if (!create && greet) groups.push(note(festCount + ' festivals: ' + FEST.filter(festOn).slice(0, 4).join(', ') + (festCount > 4 ? ' and ' + (festCount - 4) + ' more' : '') + '. Dates for Holi, Eid, Onam and Diwali come from the festival calendar.'));
+    }
+
+    const answer = (i) => [
+      st.kind + ' · ' + srcLabel + (greet ? (create ? ' · ' + st.occ : ' · ' + (st.festMode === 'all' ? 'All festivals' : festCount + ' festivals')) : ''),
+      { foretags: Object.values(st.prods).filter(Boolean).length + ' products', pdf: Object.values(st.pages).filter(Boolean).length + ' pages', upload: '2 photos', auto: 'Design ' + (st.variant + 1), bg: 'My background', full: 'Agent designs it' }[st.src],
+      chosen.join(', ') || 'No channels',
+      apprLabel + (st.appr !== 'skip' ? ' · ' + ({ now: 'right away', day: create ? 'at posting time' : 'day before', soon: '30 min before' }[st.apWhen]) : ''),
+      { ok: 'Looks good', rw: 'Rewrite caption', en: 'Enhance image' }[st.review]
+    ][i];
+    const qs = ['What are you posting?', 'Design', 'Channels', 'Approval', 'Review'];
+    const finalLabel = create ? (st.appr === 'skip' ? 'Post now' : 'Send for approval') : 'Schedule';
+    return {
+      flowTitle: create ? 'Create post' : 'Schedule a post',
+      opener: create ? '@Pickito create a post' : '@Pickito schedule a post',
+      setScroller: (el) => { this.el = el; },
+      bar: names.map((n, i) => ({ label: n, fill: i < step || st.done ? A : (i === step ? '#d9a8f2' : '#ebe8f0'), color: i === step && !st.done ? '#7a00a8' : '#5f5a6b', go: () => i <= step && set({ step: i, done: false }) })),
+      history: [0, 1, 2, 3, 4].filter(i => i < step).map(i => ({ q: qs[i], a: answer(i), edit: () => set({ step: i, done: false }) })),
+      showCard: !st.done,
+      kicker: 'Step ' + (step + 1) + ' of 6 · ' + names[step] + (step === 3 ? ' (optional)' : ''),
+      cardTitle: title, groups,
+      isReview: step === 4, previewBg: greet ? (st.src === 'bg' ? '#5b4a3a' : VAR[st.variant]) : '#8a7258', headline,
+      caption: greet ? headline + ' from all of us at Zio Businesses, Bangalore.' : 'Deep seats, soft fabric, made for long evenings at home. WhatsApp +91 79947 55200.',
+      tags: greet ? '#ZioBusinesses #FestiveGreetings' : '#ZioBusinesses #HomeDecor #SofaSet',
+      isFinal: step === 5,
+      summary: [{ k: 'Post', v: answer(0) }, { k: 'Design', v: answer(1) }, { k: 'Channels', v: answer(2) }, { k: 'Approval', v: answer(3) }, { k: 'When', v: create ? 'Now' : (greet ? (st.autoFest ? 'Each festival, 7 PM' : 'Off') : whenLabel) }],
+      canBack: step > 0, back: () => set({ step: step - 1 }),
+      canSkip: step === 3, skip: () => set({ appr: 'skip', step: 4 }),
+      nextLabel: step < 5 ? 'Continue' : finalLabel,
+      next: () => step < 5 ? set({ step: step + 1 }) : set({ done: true }),
+      done: st.done,
+      doneText: create
+        ? (st.appr === 'skip' ? 'Posted to ' + (chosen.join(', ') || 'no channels') + '. You can see it in Analytics within 6 hours.' : 'Sent for approval. It goes live on ' + (chosen.join(', ') || 'no channels') + ' as soon as it is approved.')
+        : (greet ? 'Scheduled ' + festCount + ' festival greetings at 7 PM. ' : 'Scheduled for ' + whenLabel + '. ') + (st.appr === 'skip' ? 'They post without approval.' : 'I will ask for approval first.'),
+      restart: () => set({ step: 0, done: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

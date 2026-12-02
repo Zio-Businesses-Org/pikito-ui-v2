@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pickito Agent — Logs</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#f7f6fa}
+a{color:#5f5a6b;text-decoration:none}a:hover{color:#17131f}
+button,input{font-family:inherit}
+button{cursor:pointer}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #17131f; background: #f7f6fa; min-height: 100vh">
+  <dc-import name="Header" active="Logs" hint-size="100%,140px"></dc-import>
+  <main style="max-width: 1320px; margin: 0 auto; padding: 24px 32px 48px">
+    <section style="background: #fff; border: 1px solid #ebe8f0; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
+        <div>
+          <h2 style="margin: 0; font-size: 20px">Recent activity</h2>
+          <p style="margin: 2px 0 0; font-size: 13px; color: #5f5a6b">Every agent action from this page, WhatsApp and the scheduler, with time taken and result.</p>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+          <label style="display: flex; align-items: center; gap: 8px; border: 1px solid #d9d4e2; border-radius: 10px; padding: 0 12px; font-size: 13px; color: #5f5a6b">Search<input placeholder="Post, step or error" style="border: 0; outline: none; padding: 10px 0; font-size: 14px; width: 180px"></label>
+          <button style="border: 1px solid #d9d4e2; background: #fff; border-radius: 10px; padding: 10px 14px; font-size: 14px; font-weight: 600">Export CSV</button>
+        </div>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap">
+        <sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
+          <button onClick="{{ f.pick }}" style="border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600; min-height: 36px; {{f.style}}">{{f.label}} · {{f.n}}</button>
+        </sc-for>
+      </div>
+      <div style="overflow-x: auto">
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 820px">
+          <thead><tr style="text-align: left; color: #5f5a6b; font-size: 12px"><th style="padding: 8px; font-weight: 600">Status</th><th style="padding: 8px; font-weight: 600">Action</th><th style="padding: 8px; font-weight: 600">Post</th><th style="padding: 8px; font-weight: 600">Source</th><th style="padding: 8px; font-weight: 600">Time</th><th style="padding: 8px; font-weight: 600; text-align: right">Took</th></tr></thead>
+          <tbody>
+            <sc-for list="{{ rows }}" as="r" hint-placeholder-count="10">
+              <tr style="border-top: 1px solid #f2f0f6; vertical-align: top">
+                <td style="padding: 12px 8px"><span style="display: inline-block; border-radius: 99px; padding: 3px 10px; font-size: 12px; font-weight: 600; {{r.pill}}">{{r.status}}</span></td>
+                <td style="padding: 12px 8px"><span style="display: block; font-weight: 600">{{r.action}}</span><span style="display: block; font-size: 12px; color: #5f5a6b">{{r.detail}}</span></td>
+                <td style="padding: 12px 8px">{{r.post}}</td>
+                <td style="padding: 12px 8px">{{r.src}}</td>
+                <td style="padding: 12px 8px; color: #5f5a6b">{{r.time}}</td>
+                <td style="padding: 12px 8px; text-align: right; color: #5f5a6b">{{r.took}}</td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1060}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { f: 'All' }; }
+  renderVals() {
+    const D = ['Done', 'background:#e8f6ee;color:#155f37'], F = ['Failed', 'background:#fdecec;color:#a11d1d'], W = ['Waiting', 'background:#fff4e5;color:#8a4b00'];
+    const all = [
+      [W, 'Approval requested', 'Preview sent to +91 79947 55200', 'Oak Bookshelf', 'WhatsApp', '1 Dec, 11:40 AM', '—'],
+      [D, 'Scheduled post', 'Fri 4 Dec, 7:00 PM · Instagram', 'Oak Bookshelf', 'Web', '1 Dec, 11:39 AM', '0.4 s'],
+      [F, 'Publish', 'Facebook is not connected. Connect it in Setup › Connectors.', 'Brown Sofa and Armchair Set', 'Web', '1 Dec, 11:24 AM', '1.2 s'],
+      [D, 'Publish', 'Instagram · post link saved', 'Brown Sofa and Armchair Set', 'Web', '1 Dec, 11:24 AM', '3.8 s'],
+      [D, 'Design post', 'Bottom gradient template', 'Brown Sofa and Armchair Set', 'Web', '1 Dec, 11:22 AM', '1.1 s'],
+      [D, 'Write caption', 'TagAI · caption + 5 hashtags', 'Brown Sofa and Armchair Set', 'Web', '1 Dec, 11:16 AM', '88.3 s'],
+      [D, 'Read details from photo', 'Name and description found', 'Brown Sofa and Armchair Set', 'Web', '1 Dec, 11:14 AM', '15.6 s'],
+      [D, 'Prepare photo', '1 image · portrait 4:5', 'Brown Sofa and Armchair Set', 'Web', '1 Dec, 11:14 AM', '0.4 s'],
+      [D, 'Generate greeting', 'Christmas · 3 designs from brand kit', 'Happy Christmas', 'Scheduler', '30 Nov, 7:00 PM', '6.2 s'],
+      [D, 'Photo received', '2 photos from TagAI number', 'Teak Coffee Table', 'WhatsApp', '28 Nov, 6:41 PM', '0.9 s']
+    ];
+    const tests = { All: () => true, Web: r => r[4] === 'Web', WhatsApp: r => r[4] === 'WhatsApp', Scheduler: r => r[4] === 'Scheduler', Errors: r => r[0] === F };
+    const f = this.state.f;
+    return {
+      filters: Object.keys(tests).map(k => ({ label: k, n: all.filter(tests[k]).length,
+        style: k === f ? 'border:2px solid #a400db;background:#fbf2ff;color:#7a00a8' : 'border:2px solid #e6e2ec;background:#fff;color:#3d3848',
+        pick: () => this.setState({ f: k }) })),
+      rows: all.filter(tests[f]).map(r => ({ status: r[0][0], pill: r[0][1], action: r[1], detail: r[2], post: r[3], src: r[4], time: r[5], took: r[6] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pickito Agent — About</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#f7f6fa}
+a{color:#5f5a6b;text-decoration:none}a:hover{color:#17131f}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #17131f; background: #f7f6fa; min-height: 100vh">
+  <dc-import name="Header" active="About" hint-size="100%,140px"></dc-import>
+  <main style="max-width: 1320px; margin: 0 auto; padding: 24px 32px 48px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+    <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <section style="background: #fff; border: 1px solid #ebe8f0; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+        <div style="font-size: 12px; font-weight: 600; color: #a400db; letter-spacing: .04em; text-transform: uppercase">About the agent</div>
+        <h2 style="margin: 0; font-size: 24px">Product photos and festival greetings, posted for you</h2>
+        <p style="margin: 0; font-size: 15px; color: #3d3848; line-height: 1.6">Pickito adds your logo, name, price and contact to product photos, writes captions and hashtags, and publishes to Instagram, Facebook and LinkedIn, now or on a schedule. It also creates branded festival greetings and posts them on the day. Use it here, from WhatsApp, or from the TAG AI Orchestrator app.</p>
+      </section>
+
+      <section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+        <div style="background: #fff; border: 1px solid #ebe8f0; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+          <div style="font-weight: 700; font-size: 16px">Setup · once</div>
+          <div style="font-size: 14px; color: #3d3848; line-height: 1.6"><b>1. Brand set up</b> — sync from your ForeTags Business profile or enter it manually.<br><b>2. Connectors</b> — AI tools, sources (Google Drive, ForeTags Business, Upload), targets (social channels, Drive folder, Download) and WhatsApp notifications.</div>
+          <a href="Main.dc.html" style="font-size: 13px; font-weight: 600; color: #7a00a8">Open Setup →</a>
+        </div>
+        <div style="background: #fff; border: 1px solid #ebe8f0; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+          <div style="font-weight: 700; font-size: 16px">Execute · every post</div>
+          <div style="font-size: 14px; color: #3d3848; line-height: 1.6"><b>Create post</b> — Create › Design › Target › Approval (optional) › Review › Post.<br><b>Schedule a post</b> — Create › Design › Target › Approval (optional) › Review › Schedule, with automatic posting on festival days.<br><b>Marketing</b> images come from the ForeTags catalogue, a catalogue PDF or uploads. <b>Greetings</b> are generated automatically, built on a background you upload, or made fully automatically.</div>
+          <a href="Execute.dc.html" style="font-size: 13px; font-weight: 600; color: #7a00a8">Open Execute →</a>
+        </div>
+      </section>
+
+      <section style="background: #fff; border: 1px solid #ebe8f0; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 16px; font-size: 14px; color: #3d3848; line-height: 1.6">
+        <div><div style="font-weight: 700; font-size: 16px; color: #17131f">AI</div>Captions, hashtags and descriptions use TagAI (free) or your own AI key. Image enhancement only runs when you choose it. AI never writes prices.</div>
+        <div><div style="font-weight: 700; font-size: 16px; color: #17131f">Approvals</div>With approval on, nothing is published until you reply “Approve” on WhatsApp or tap Approve in the app.</div>
+        <div><div style="font-weight: 700; font-size: 16px; color: #17131f">Your photos</div>Original photos are deleted after the post is published. The published design is kept for 2 days. Drafts left for 7 days are deleted unless a scheduled post needs them.</div>
+        <div>
+          <div style="font-weight: 700; font-size: 16px; color: #17131f; margin-bottom: 8px">Platform limits</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px">
+            <span style="border: 1px solid #e6e2ec; border-radius: 99px; padding: 6px 12px">Instagram, Facebook, LinkedIn</span>
+            <span style="border: 1px solid #e6e2ec; border-radius: 99px; padding: 6px 12px">Instagram: 100 posts a day</span>
+            <span style="border: 1px solid #e6e2ec; border-radius: 99px; padding: 6px 12px">Carousel: 2 to 10 images</span>
+            <span style="border: 1px solid #e6e2ec; border-radius: 99px; padding: 6px 12px">Schedule up to 60 days ahead</span>
+            <span style="border: 1px solid #e6e2ec; border-radius: 99px; padding: 6px 12px">Analytics: only what each platform reports</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside style="flex: 1 1 300px; min-width: 0; background: #fff; border: 1px solid #ebe8f0; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px; font-size: 14px">
+      <div><div style="font-weight: 700; font-size: 16px">Connectors</div><div style="font-size: 12px; color: #5f5a6b">Where Pickito takes requests, finds images and publishes posts.</div></div>
+      <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: #5f5a6b; border-bottom: 1px solid #f2f0f6; padding-bottom: 6px"><span>{{g.title}}</span><span>{{g.n}}</span></div>
+          <sc-for list="{{ g.items }}" as="c" hint-placeholder-count="3">
+            <div style="display: flex; gap: 12px; align-items: flex-start">
+              <span style="flex: none; width: 32px; height: 32px; border-radius: 8px; background: {{c.bg}}; color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{c.badge}}</span>
+              <span style="min-width: 0"><span style="display: block; font-weight: 600">{{c.name}}</span><span style="display: block; font-size: 12px; color: #5f5a6b">{{c.use}}</span><span style="display: block; font-size: 12px; font-weight: 600; {{c.stColor}}">{{c.status}}</span></span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+      <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #f2f0f6; padding-top: 12px">
+        <div style="font-size: 12px; font-weight: 600; color: #5f5a6b">Details</div>
+        <div><div style="font-size: 12px; color: #5f5a6b">Version</div>0.2</div>
+        <div><div style="font-size: 12px; color: #5f5a6b">Publisher</div>ForeTags</div>
+        <div><div style="font-size: 12px; color: #5f5a6b">Status</div>Early access</div>
+      </div>
+      <a href="Main.dc.html" style="font-size: 13px; font-weight: 600; color: #7a00a8">Manage connectors in Setup →</a>
+    </aside>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ok = 'color:#1d7a46', no = 'color:#8a4b00';
+    const g = (title, items) => ({ title, n: items.length, items: items.map(i => ({ name: i[0], use: i[1], badge: i[2], bg: i[3], status: i[4] ? 'Connected' : 'Not connected', stColor: i[4] ? ok : no })) });
+    return { groups: [
+      g('Incoming · requests', [['WhatsApp', 'Send photos and approve posts', 'WA', '#1d7a46', true], ['TAG AI Orchestrator', 'Chat with @Pickito on mobile', 'TA', '#a400db', true]]),
+      g('Sources · where images come from', [['ForeTags Business', 'Products & Services catalogue', 'FT', '#7a00a8', true], ['Google Drive', 'Photo folders and catalogue PDFs', 'GD', '#1d7a46', true], ['Upload', 'Images, PDFs and backgrounds', 'UP', '#5f5a6b', true]]),
+      g('Outgoing · where posts go', [['Instagram', 'Photo and carousel posts', 'IG', '#c13584', true], ['Facebook', 'Page photo and multi-photo posts', 'FB', '#1877f2', false], ['LinkedIn', 'Profile photo and multi-image posts', 'in', '#0a66c2', false], ['Google Drive folder', 'A copy of every post', 'GD', '#1d7a46', true], ['Download folder', 'PNG + caption', 'DL', '#5f5a6b', true]]),
+      g('AI tools', [['TagAI', 'Captions, descriptions · default, free', 'AI', '#7a00a8', true], ['Google Gemini', 'Image enhancement', 'G', '#1a5fd0', false]])
+    ] };
+  }
+}
+</script>
+</body>
+</html>
